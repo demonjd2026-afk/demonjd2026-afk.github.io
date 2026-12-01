@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-  // Set the saved theme before first paint.
+  // Decide theme and motion before first paint.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.className = "motion is-loading";
   try { var t = localStorage.getItem("jd-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -31,15 +31,30 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<canvas id="core" aria-hidden="true"></canvas>
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="gate-light"><i class="rays"></i><i class="glow"></i></div>
+  <div class="gate gate-l"><span class="gate-ring"></span></div>
+  <div class="gate gate-r"><span class="gate-ring"></span></div>
+  <i class="seam"></i>
+  <p class="boot-name">Jayanth Dolai</p>
+  <p class="boot-num"><span id="bootNum">0</span></p>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
 <header class="bar">
   <a class="mark" href="#top" aria-label="Jayanth Dolai, back to top">
     <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="4"/><circle class="mark-dot" cx="32" cy="32" r="8"/></svg>
-    <span>Jayanth Dolai</span>
+    <span id="where">Jayanth Dolai</span>
   </a>
   <div class="bar-tools">
-    <button class="jump" id="jumpBtn" type="button" aria-haspopup="dialog">
+    <button class="chip-btn" id="trophyBtn" type="button" aria-haspopup="dialog" aria-label="Achievements">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="trophyCount">0/8</span>
+    </button>
+    <button class="chip-btn jump" id="jumpBtn" type="button" aria-haspopup="dialog">
       <span>Jump to</span><kbd id="jumpKey">Ctrl K</kbd>
     </button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light mode">
@@ -48,111 +63,151 @@
   </div>
 </header>
 
-<nav class="rail" aria-label="Sections">
-  <ol id="rail">
-    <li><a href="#top">Start</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#changelog">Changelog</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#certs">Certifications</a></li>
-    <li><a href="#hackathons">Hackathons</a></li>
-    <li><a href="#contests">Contests</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</nav>
-
 <main id="main">
 
-  <section class="hero" id="top" data-shape="0" data-x="1.8" data-scale=".97" data-my="1.1" data-glow="1" data-ca="#6fe3ff" data-cb="#8e7bff">
-    <h1 class="name" id="name" aria-label="Jayanth Dolai">
-      <span class="ln" aria-hidden="true">Jayanth</span>
-      <span class="ln" aria-hidden="true">Dolai</span>
-    </h1>
-    <p class="role">
-      <span class="live"><i aria-hidden="true"></i>LIVE</span>
-      <span>Forward Deployed Engineer at Optum / UnitedHealth Group</span>
-    </p>
-    <div class="actions">
-      <a class="btn btn-solid" href="#work">See the work</a>
-      <a class="btn" href="#contact">Get in touch</a>
-      <button class="btn btn-ghost" id="tourBtn" type="button">
-        <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>
-        Play the tour
-      </button>
-      <button class="btn btn-ghost" id="snapBtn" type="button">Snap the name</button>
+  <!-- 1. Hero: a globe you can spin -->
+  <section class="hero" id="top" data-name="Jayanth Dolai">
+    <canvas id="globe" aria-hidden="true" data-cursor="Drag"></canvas>
+    <div class="pins" id="pins" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 class="name" id="name" aria-label="Jayanth Dolai">
+        <span class="ln" aria-hidden="true">Jayanth</span>
+        <span class="ln" aria-hidden="true">Dolai</span>
+      </h1>
+      <p class="role">
+        <span class="live"><i aria-hidden="true"></i>LIVE</span>
+        <span>Forward Deployed Engineer at Optum / UnitedHealth Group</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#work" data-magnet>See the work</a>
+        <a class="btn" href="#contact" data-magnet>Get in touch</a>
+        <button class="btn btn-ghost" id="tourBtn" type="button">
+          <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>
+          Play the tour
+        </button>
+        <button class="btn btn-ghost" id="snapBtn" type="button">Snap the name</button>
+      </div>
     </div>
-    <p class="clock">Jay's local time <time id="ist">--:--</time> IST</p>
+    <p class="hero-foot"><span>Jay's local time <time id="ist">--:--</time> IST</span><span class="hero-hint">Drag the globe</span></p>
   </section>
 
-  <section class="about" id="about" data-shape="0" data-x="0" data-scale="1.7" data-glow=".2" data-ca="#8e7bff" data-cb="#ff5b2e">
-    <p class="statement" id="statement">Forward deployed means engineering where the problem lives. For six years that has been Optum / UnitedHealth Group, building and modernising the platforms healthcare runs on. Outside work I ship hackathon builds and side projects end to end.</p>
-    <p class="tally" id="tally"></p>
+  <!-- 2. About: statement and a badge on a lanyard -->
+  <section class="about" id="about" data-name="About">
+    <div class="about-text">
+      <p class="statement" id="statement">Forward deployed means engineering where the problem lives. For six years that has been Optum / UnitedHealth Group, building and modernising the platforms healthcare runs on. Outside work I ship hackathon builds and side projects end to end.</p>
+      <p class="tally" id="tally"></p>
+    </div>
+    <div class="lanyard" id="lanyard">
+      <svg class="strap" aria-hidden="true"><path id="strapPath" d=""/></svg>
+      <div class="badge" id="badge" data-cursor="Drag">
+        <div class="badge-face">
+          <span class="badge-hole" aria-hidden="true"></span>
+          <p class="badge-org">UnitedHealth Group<br>Cohort 5</p>
+          <svg class="badge-seal" viewBox="0 0 200 200" role="img" aria-label="Forward Deployed Engineer seal">
+            <polygon points="100,6 122,30 154,22 160,54 190,66 174,96 190,126 160,138 154,170 122,162 100,194 78,162 46,170 40,138 10,126 26,96 10,66 40,54 46,22 78,30" fill="#ffb23e"/>
+            <circle cx="100" cy="100" r="62" fill="#e5412f"/>
+            <circle cx="100" cy="100" r="52" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 6"/>
+            <path d="M62 122 100 56l38 66-38-17z" fill="#fff"/>
+          </svg>
+          <p class="badge-code">FDE</p>
+          <p class="badge-name">Jayanth Dolai</p>
+          <p class="badge-role">Forward Deployed Engineer</p>
+          <p class="badge-meta">Completed October 2026<br>One of 30 selected from India</p>
+          <span class="badge-bars" aria-hidden="true"></span>
+          <span class="badge-holo" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="split" id="changelog" data-shape="1" data-x="1.9" data-scale="1" data-glow=".95" data-ca="#ffc53d" data-cb="#ff5b2e">
-    <div class="col">
+  <!-- 3. Changelog: the career as a commit graph -->
+  <section class="changelog" id="changelog" data-name="Changelog">
+    <div class="cl-list">
       <h2>Changelog</h2>
-      <p class="lede">Every role so far, newest release first.</p>
-      <ol class="releases" id="releases" reversed></ol>
+      <p class="lede">Every role so far, drawn the way a repository remembers it.</p>
+      <div class="graph" id="graph">
+        <svg id="graphSvg" aria-hidden="true"><path id="graphBranch" d=""/><path id="graphMain" d=""/></svg>
+        <ol id="releases" reversed></ol>
+      </div>
     </div>
+    <div class="cl-big" aria-hidden="true"><span id="bigVer">v3.0</span></div>
   </section>
 
-  <section class="split split-right" id="work" data-shape="2" data-x="-1.75" data-scale=".78" data-glow=".95" data-ca="#6fe3ff" data-cb="#3d7bff">
-    <div class="col">
-      <h2>Shipped at work</h2>
-      <p class="lede">Eleven projects at Optum / UnitedHealth Group. Most of them moved a running platform from one foundation to another without stopping it.</p>
-      <ul class="shipped" id="shipped"></ul>
-      <h3>The stack, top to bottom</h3>
-      <ul class="stack" id="stack"></ul>
+  <!-- 4. Work: live tiles -->
+  <section class="work" id="work" data-name="Work">
+    <h2>Shipped at work</h2>
+    <p class="lede">Eleven projects at Optum / UnitedHealth Group. Most of them moved a running platform from one foundation to another without stopping it.</p>
+    <div class="bento" id="bento"></div>
+    <ul class="bento-more" id="bentoMore"></ul>
+  </section>
+
+  <!-- 5. Stack: layers that pull apart -->
+  <section class="stack-sec" id="stack" data-name="Stack">
+    <div class="iso-wrap">
+      <div class="iso" id="iso" aria-hidden="true"></div>
+    </div>
+    <div class="stack-text">
+      <h2>The stack</h2>
+      <p class="lede">Four layers, top to bottom. Scroll to pull them apart.</p>
+      <ul class="layers" id="layers"></ul>
       <p class="exploring" id="exploring"></p>
     </div>
   </section>
 
-  <section class="split" id="certs" data-shape="3" data-x="1.9" data-scale="1" data-glow=".95" data-ca="#8e7bff" data-cb="#ff6fd8">
-    <div class="col">
-      <h2>Certifications</h2>
-      <div class="fde" id="fde"></div>
-      <p class="lede" id="certLede"></p>
-      <div class="cos" id="cos"></div>
-    </div>
+  <!-- 6. Certifications: cards dealt per company -->
+  <section class="certs" id="certs" data-name="Certifications">
+    <h2>Certifications</h2>
+    <p class="lede" id="certLede"></p>
+    <div class="dock" id="dock" role="tablist" aria-label="Certifying companies"></div>
+    <div class="deck" id="deck" role="tabpanel"></div>
   </section>
 
-  <section class="wide" id="hackathons" data-shape="4" data-x="2.1" data-scale="1.1" data-glow=".16" data-ca="#ff5b2e" data-cb="#ffc53d">
+  <!-- 7. Hackathon builds: a stack of cards -->
+  <section class="builds-sec" id="hackathons" data-name="Hackathons">
     <h2>Hackathon builds</h2>
     <p class="lede" id="hackLede"></p>
-    <div class="builds-wrap">
-      <ul class="builds" id="builds"></ul>
-      <aside class="build-detail" id="buildDetail" aria-live="polite"></aside>
-    </div>
+    <div class="pile" id="pile"></div>
   </section>
 
-  <section class="wide" id="contests" data-shape="4" data-x="2.1" data-scale="1.1" data-glow=".12" data-ca="#6fe3ff" data-cb="#8e7bff">
+  <!-- 8. Contests -->
+  <section class="contests-sec" id="contests" data-name="Contests">
     <h2>Contests</h2>
     <ul class="contests" id="contestList"></ul>
   </section>
 
-  <section class="wide" id="projects" data-shape="2" data-x="2.4" data-scale="1.1" data-glow=".1" data-ca="#6fe3ff" data-cb="#5fd68a">
+  <!-- 9. Side projects: app windows -->
+  <section class="projects-sec" id="projects" data-name="Projects">
     <h2>Side projects</h2>
     <p class="lede">Built on my own time. Three of them are live right now.</p>
-    <div class="projects" id="projectList"></div>
+    <div class="windows" id="projectList"></div>
   </section>
 
-  <section class="contact" id="contact" data-shape="5" data-x="0" data-scale="1.25" data-glow=".9" data-ca="#ffffff" data-cb="#6fe3ff">
-    <h2>If you have an idea, let's make it happen</h2>
-    <div class="contact-links">
-      <a class="btn btn-solid" href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      <a class="btn" href="https://github.com/demonjd2026-afk" target="_blank" rel="noopener">See my code on GitHub</a>
+  <!-- 10. Contact -->
+  <section class="contact" id="contact" data-name="Contact">
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+    <h2 class="sr">If you have an idea, let's make it happen</h2>
+    <div class="contact-in">
+      <a class="big-btn" href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/" target="_blank" rel="noopener" data-magnet="0.35">
+        <span>Message me on LinkedIn</span>
+      </a>
+      <p class="contact-alt">Or read the code on <a class="text-link" href="https://github.com/demonjd2026-afk" target="_blank" rel="noopener">GitHub</a>.</p>
     </div>
+    <div class="tray-wrap">
+      <p class="tray-title" id="trayTitle">Achievements</p>
+      <ul class="tray" id="tray"></ul>
+    </div>
+    <footer class="foot">
+      <p class="wordmark" aria-hidden="true">Jayanth Dolai</p>
+      <div class="foot-row">
+        <p>Jayanth Dolai, Forward Deployed Engineer</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
   </section>
 
 </main>
 
-<footer class="foot">
-  <p>Jayanth Dolai, Forward Deployed Engineer</p>
-  <a href="#top">Back to top</a>
-</footer>
-
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="tourbar" id="tourBar" role="status" hidden>Tour playing. Scroll or press any key to stop.</div>
 
 <dialog class="palette" id="palette" aria-label="Jump to anything">
@@ -164,12 +219,21 @@
   </div>
 </dialog>
 
+<dialog class="palette trophies" id="trophies" aria-label="Achievements">
+  <div class="palette-in">
+    <p class="trophies-head" id="trophiesHead">Achievements</p>
+    <ul id="trophyList"></ul>
+    <p class="palette-help">Kept in this browser only. <button class="text-link" id="trophyReset" type="button">Reset</button></p>
+  </div>
+</dialog>
+
 <noscript>
-  <p class="noscript">This portfolio builds its lists with JavaScript. Turn JavaScript on to see them, or visit <a href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/">Jayanth's LinkedIn profile</a>.</p>
+  <p class="noscript">This portfolio builds its sections with JavaScript. Turn JavaScript on to see them, or visit <a href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/">Jayanth's LinkedIn profile</a>.</p>
 </noscript>
 
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/ScrambleTextPlugin.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script type="module" src="assets/js/app.js"></script>
 </body>

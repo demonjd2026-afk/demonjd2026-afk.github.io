@@ -37,19 +37,21 @@ export const releases = [
   },
 ];
 
-// kind: moved | built | secured | upgraded
-export const shipped = [
-  { kind: "moved", from: "OpenShift", to: "HCC Kubernetes" },
-  { kind: "moved", from: "Java 11", via: "17", to: "Java 21" },
-  { kind: "moved", from: "On-prem JFrog Artifactory", to: "Artifactory SaaS" },
-  { kind: "moved", from: "Mainframe jobs", to: "Apache Airflow" },
-  { kind: "moved", from: "On-prem data", to: "Azure", with: "Data Factory, Databricks, Power BI" },
-  { kind: "moved", to: "Spring Boot migrations" },
-  { kind: "moved", to: "MongoDB migrations" },
-  { kind: "built", to: "Vulnerability remediation tool for CodeQL findings" },
-  { kind: "built", to: "ARU Facets file loader processing tool" },
-  { kind: "secured", to: "Cloud code vulnerability remediation" },
-  { kind: "upgraded", to: "Lumina, the file tracking tool" },
+// Work shipped at Optum / UnitedHealth Group. `viz` picks the live illustration on the tile.
+export const work = [
+  { viz: "pods", kind: "Migration", from: "OpenShift", to: "HCC Kubernetes", size: "wide" },
+  { viz: "java", kind: "Migration", from: "Java 11", via: "17", to: "Java 21", size: "narrow" },
+  { viz: "packages", kind: "Migration", from: "On-prem JFrog Artifactory", to: "Artifactory SaaS", size: "narrow" },
+  { viz: "dag", kind: "Migration", from: "Mainframe jobs", to: "Apache Airflow", size: "wide" },
+  { viz: "pipeline", kind: "Migration", from: "On-prem data", to: "Azure", note: "Data Factory, Databricks and Power BI", size: "half" },
+  { viz: "scan", kind: "Tool", to: "Vulnerability remediation tool for CodeQL findings", size: "half" },
+];
+export const workMore = [
+  { kind: "Migration", to: "Spring Boot migrations" },
+  { kind: "Migration", to: "MongoDB migrations" },
+  { kind: "Security", to: "Cloud code vulnerability remediation" },
+  { kind: "Upgrade", to: "Lumina, the file tracking tool" },
+  { kind: "Tool", to: "ARU Facets file loader processing tool" },
 ];
 
 // Top of the stack first.
@@ -69,6 +71,11 @@ export const fde = {
 };
 
 export const certs = [
+  {
+    co: "UnitedHealth Group",
+    hue: 22,
+    items: [{ n: "Forward Deployed Engineer, Cohort 5", code: "FDE", d: "Oct 2026", gold: true }],
+  },
   {
     co: "Microsoft",
     hue: 212,
@@ -124,6 +131,7 @@ export const certs = [
 export const hackathons = [
   {
     n: "Ledgerline",
+    art: "ledger",
     dom: "FinTech",
     org: "PayPal",
     t: "A revenue-operations agent for PayPal merchants: an event-sourced ledger, reconciliation, and policy-gated agent actions.",
@@ -132,6 +140,7 @@ export const hackathons = [
   },
   {
     n: "KhetSat",
+    art: "orbit",
     dom: "AgriTech",
     org: "NASA",
     t: "Turns NASA climate and soil data into district-level crop and sowing guidance, in Telugu, Hindi and English.",
@@ -140,6 +149,7 @@ export const hackathons = [
   },
   {
     n: "Precedent",
+    art: "tree",
     dom: "Work management",
     org: "Atlassian",
     t: "A decision-memory app for Jira that captures decisions from comments and flags work that contradicts them.",
@@ -148,6 +158,7 @@ export const hackathons = [
   },
   {
     n: "Spark Gate",
+    art: "gate",
     dom: "AI tooling",
     org: "Meta",
     t: "A CI gate for model upgrades: replays recorded traces across model versions, diffs behaviour and returns a verdict.",
@@ -156,6 +167,7 @@ export const hackathons = [
   },
   {
     n: "Truecast",
+    art: "wave",
     dom: "Sports media",
     org: "Microsoft",
     t: "A multi-agent broadcast crew that produces verified, explainable match narratives.",
@@ -164,6 +176,7 @@ export const hackathons = [
   },
   {
     n: "Clausewright",
+    art: "clause",
     dom: "LegalTech",
     org: "HackIndia",
     t: "AI contract drafting with a milestone escrow bound to the contract text.",
@@ -172,6 +185,7 @@ export const hackathons = [
   },
   {
     n: "knotwatch",
+    art: "scope",
     dom: "Embedded systems",
     org: "QNX",
     t: "A real-time systems entry built for QNX and verified on the QEMU emulator.",
@@ -207,6 +221,7 @@ export const contests = [
 export const projects = [
   {
     n: "GridSense",
+    viz: "grid",
     c: "#ffb23e",
     t: "Carbon-aware energy grid intelligence: streaming ingestion, load forecasting and a briefing agent, deployed with Terraform and GitHub Actions.",
     tags: ["Spark Streaming", "LightGBM", "Terraform", "GitHub Actions"],
@@ -215,6 +230,7 @@ export const projects = [
   },
   {
     n: "GlobalWatch",
+    viz: "air",
     c: "#4fb8ff",
     t: "World air quality intelligence: batch and real-time feeds from 30 countries, hazard alerting and an assistant that answers questions over the data.",
     tags: ["Microsoft Fabric", "KQL", "MLflow", "Streamlit"],
@@ -223,6 +239,7 @@ export const projects = [
   },
   {
     n: "NYC Mobility",
+    viz: "transit",
     c: "#ff5a47",
     t: "Transit intelligence for New York: around 2,150 live MTA events a second, anomaly scoring and a natural-language query chat.",
     tags: ["Eventstream", "KQL", "Direct Lake", "Streamlit"],
@@ -231,9 +248,30 @@ export const projects = [
   },
   {
     n: "ClinicalFlow",
+    viz: "envs",
     c: "#5fd68a",
     t: "Healthcare claims platform on 150M+ synthetic claim rows, with dev, staging and prod environments shipped through CI/CD.",
     tags: ["Azure Databricks", "Unity Catalog", "Asset Bundles", "GitHub Actions"],
     repo: "clinicalflow",
   },
+];
+
+// The route shown on the globe: [label, latitude, longitude].
+export const route = [
+  ["Visakhapatnam", 17.69, 83.22],
+  ["Tiruchirappalli", 10.79, 78.7],
+  ["Bengaluru", 12.97, 77.59],
+  ["Hyderabad", 17.39, 78.49],
+];
+
+// Small rewards for exploring the page. Stored in the visitor's own browser only.
+export const achievements = [
+  { id: "spin", name: "Spun the globe", hint: "Drag the globe at the top." },
+  { id: "snap", name: "Snapped the name", hint: "Click the big name." },
+  { id: "badge", name: "Swung the badge", hint: "Drag the badge and let go." },
+  { id: "palette", name: "Opened the command palette", hint: "Press Ctrl or Cmd with K." },
+  { id: "decks", name: "Opened every certification deck", hint: "Pick each company in turn." },
+  { id: "lights", name: "Changed the lights", hint: "Switch between dark and light." },
+  { id: "tour", name: "Finished the tour", hint: "Play the tour to the end." },
+  { id: "end", name: "Reached the end", hint: "Scroll to the bottom." },
 ];
